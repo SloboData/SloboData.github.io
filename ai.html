@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>AI on open data - SloboData</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="How SloboData applies AI to open data portals: natural-language search, metadata drafts for publishers, quality checks and turning documents into data, with every answer traceable to its source.">
+	<link rel="canonical" href="https://slobodata.github.io/ai.html">
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+	<link rel="preload" href="fonts/outfit-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<meta name="theme-color" content="#2f7a4b">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="SloboData">
+	<meta property="og:title" content="AI on open data - SloboData">
+	<meta property="og:description" content="SloboData builds, customises and maintains open data portals on CKAN: deployment, custom extensions, harvesting, migrations and long-term support.">
+	<meta property="og:url" content="https://slobodata.github.io/ai.html">
+	<meta property="og:image" content="https://slobodata.github.io/images/og-image.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="SloboData logo with the line: Open data portals, built on CKAN">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="brand" href="index.html"><img src="images/logo-mark.svg" alt="" width="40" height="40"><span class="wordmark">SloboDa<span>ta</span></span></a>
+			<a class="btn primary cta-small" href="#contact">Get in touch</a>
+			<nav class="site-nav" aria-label="Main">
+				<a href="index.html#services">Services</a>
+				<a href="ai.html" aria-current="page">AI</a>
+				<a href="index.html#approach">How we work</a>
+				<a href="index.html#about">About</a>
+				<a href="team.html">Team</a>
+				<a href="https://github.com/SloboData" target="_blank" rel="noopener">GitHub</a>
+				<a class="btn primary" href="#contact">Get in touch</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="top">
+		<section id="ai" class="ai team-intro">
+			<div class="wrap">
+				<span class="eyebrow">AI on open data</span>
+				<h1>Useful where it earns its place, and never a black box</h1>
+				<p class="lead">Most of the value of AI on a data portal is unglamorous: finding the right dataset faster, writing metadata nobody has time to write, and catching problems before the public does. Here is what that looks like in practice.</p>
+				<p class="fineprint">The examples below are illustrative: the dataset names and figures are made up to show how each service behaves.</p>
+				<div class="examples">
+					<article class="example">
+						<h3>Ask the portal a question</h3>
+						<p>Instead of guessing keywords, visitors describe what they need. The assistant searches the catalogue through the CKAN API and answers with the datasets themselves.</p>
+						<div class="demo">
+							<p class="ask">Which datasets have air quality measurements for Skopje after 2020, and in what format?</p>
+							<p class="answer">Two datasets match: <strong>Air quality, hourly, 2021 to date</strong> (CSV, updated daily) and <strong>Air quality monitoring stations</strong> (GeoJSON). Both are under an open licence. Want the download links or the API endpoints?</p>
+						</div>
+						<p class="how">Built as a CKAN extension. Every answer links to a real dataset, and if nothing matches it says so.</p>
+					</article>
+					<article class="example">
+						<h3>A first draft for publishers</h3>
+						<p>Upload a spreadsheet and get a suggested title, description, tags, column descriptions and a licence check. The publisher edits and approves; nothing is published on its own.</p>
+						<div class="demo">
+							<p class="ask">New resource: <em>registar_gradilista_2025.xlsx</em>, 14 columns, 3,208 rows.</p>
+							<p class="answer">Suggested title: <strong>Building permits issued, 2025</strong>. Tags: construction, permits, urban planning. Three columns look like dates in mixed formats, and <em>EMBG</em> looks like a personal identifier: remove it before publishing.</p>
+						</div>
+						<p class="how">Runs where your data lives. Personal data is flagged, never sent to a model without your say-so.</p>
+					</article>
+					<article class="example">
+						<h3>Quality watch</h3>
+						<p>A scheduled check reads every dataset and reports what a careful librarian would notice: stale resources, broken links, units that changed halfway through a file, duplicates.</p>
+						<div class="demo">
+							<p class="ask">Weekly report, 412 datasets.</p>
+							<p class="answer">Nine resources have not been updated past their stated frequency. Two download links return errors. In <strong>Water consumption by municipality</strong> the volume column switches from m³ to litres in March. Six datasets have near-identical titles.</p>
+						</div>
+						<p class="how">Rules first, model second: the model only explains and prioritises what the checks found.</p>
+					</article>
+					<article class="example">
+						<h3>From documents to data</h3>
+						<p>Much public data still lives in PDF reports and scanned tables. We turn them into structured, validated datasets, with a person reviewing each extraction before it goes live.</p>
+						<div class="demo">
+							<p class="ask">Annual budget execution report, 86 pages, tables as images.</p>
+							<p class="answer">Extracted 23 tables into one CSV per table, with page references. Totals in 21 tables reconcile with the printed sums. Two tables need review, flagged with the rows that do not add up.</p>
+						</div>
+						<p class="how">Every row carries its source page, so anyone can check the number against the original.</p>
+					</article>
+				</div>
+				<div class="rules">
+					<h3>Ground rules we work by</h3>
+					<ul>
+						<li><strong>Your data stays yours.</strong> Open models on your infrastructure, or a provider you choose under your contract. Nothing is used to train anything without agreement.</li>
+						<li><strong>Every answer shows its source.</strong> A dataset, a row, a page. If the assistant cannot point at one, it says it does not know.</li>
+						<li><strong>People approve, software suggests.</strong> Publishing, deleting and correcting stay human decisions with an audit trail.</li>
+						<li><strong>Open source, like the rest.</strong> The extensions are published, so you can run them without us.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+		<section id="contact" class="contact">
+			<div class="wrap">
+				<span class="eyebrow">Contact</span>
+				<h2>Want to try one of these on your portal?</h2>
+				<p class="lead">Tell us which problem is costing you the most time. We will suggest the smallest thing that would help, and build it as an open extension you can keep.</p>
+				<p><a class="email" id="email-link" href="#contact">sivaks.it [at] gmail [dot] com</a></p>
+				<div class="actions">
+					<a class="btn primary" id="email-button" href="#contact">Send us an email</a>
+					<a class="btn" href="index.html">Back to the main page</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="wrap">
+			<a class="brand" href="index.html"><img src="images/logo-mark.svg" alt="" width="28" height="28"><span class="wordmark">SloboDa<span>ta</span></span></a>
+			<span>&copy; 2021&ndash;2026 SloboData</span>
+			<span><a href="https://github.com/SloboData" target="_blank" rel="noopener">GitHub</a></span>
+		</div>
+	</footer>
+	<script>
+		// Assemble the address in the browser so it is readable on the page but not trivially scraped from the source.
+		(function () {
+			var user = ['sivaks', 'it'].join('.');
+			var host = ['gmail', 'com'].join('.');
+			var address = user + '@' + host;
+			var link = document.getElementById('email-link');
+			var button = document.getElementById('email-button');
+			link.textContent = address;
+			link.href = 'mailto:' + address;
+			button.href = 'mailto:' + address + '?subject=' + encodeURIComponent('Open data portal');
+		})();
+	</script>
+</body>
+</html>

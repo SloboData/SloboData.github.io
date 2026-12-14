@@ -44,7 +44,7 @@
 			<a class="btn primary cta-small" href="#contact">Get in touch</a>
 			<nav class="site-nav" aria-label="Main">
 				<a href="#services">Services</a>
-				<a href="#ai">AI</a>
+				<a href="ai.html">AI</a>
 				<a href="#approach">How we work</a>
 				<a href="#about">About</a>
 				<a href="team.html">Team</a>
@@ -124,7 +124,7 @@
 						<ul>
 							<li>Natural-language search and chat over datasets</li>
 							<li>Automatic metadata, tags and descriptions for publishers</li>
-							<li>Open models or your provider, with every answer traceable to a dataset. <a href="#ai">See examples</a></li>
+							<li>Open models or your provider, with every answer traceable to a dataset. <a href="ai.html">See examples</a></li>
 						</ul>
 					</article>
 					<article class="card">
@@ -155,61 +155,6 @@
 			</div>
 		</section>
 
-		<section id="ai" class="ai">
-			<div class="wrap">
-				<span class="eyebrow">AI on open data</span>
-				<h2>Useful where it earns its place, and never a black box</h2>
-				<p class="lead">Most of the value of AI on a data portal is unglamorous: finding the right dataset faster, writing metadata nobody has time to write, and catching problems before the public does. Here is what that looks like in practice.</p>
-				<p class="fineprint">The examples below are illustrative: the dataset names and figures are made up to show how each service behaves.</p>
-				<div class="examples">
-					<article class="example">
-						<h3>Ask the portal a question</h3>
-						<p>Instead of guessing keywords, visitors describe what they need. The assistant searches the catalogue through the CKAN API and answers with the datasets themselves.</p>
-						<div class="demo">
-							<p class="ask">Which datasets have air quality measurements for Skopje after 2020, and in what format?</p>
-							<p class="answer">Two datasets match: <strong>Air quality, hourly, 2021 to date</strong> (CSV, updated daily) and <strong>Air quality monitoring stations</strong> (GeoJSON). Both are under an open licence. Want the download links or the API endpoints?</p>
-						</div>
-						<p class="how">Built as a CKAN extension. Every answer links to a real dataset, and if nothing matches it says so.</p>
-					</article>
-					<article class="example">
-						<h3>A first draft for publishers</h3>
-						<p>Upload a spreadsheet and get a suggested title, description, tags, column descriptions and a licence check. The publisher edits and approves; nothing is published on its own.</p>
-						<div class="demo">
-							<p class="ask">New resource: <em>registar_gradilista_2025.xlsx</em>, 14 columns, 3,208 rows.</p>
-							<p class="answer">Suggested title: <strong>Building permits issued, 2025</strong>. Tags: construction, permits, urban planning. Three columns look like dates in mixed formats, and <em>EMBG</em> looks like a personal identifier: remove it before publishing.</p>
-						</div>
-						<p class="how">Runs where your data lives. Personal data is flagged, never sent to a model without your say-so.</p>
-					</article>
-					<article class="example">
-						<h3>Quality watch</h3>
-						<p>A scheduled check reads every dataset and reports what a careful librarian would notice: stale resources, broken links, units that changed halfway through a file, duplicates.</p>
-						<div class="demo">
-							<p class="ask">Weekly report, 412 datasets.</p>
-							<p class="answer">Nine resources have not been updated past their stated frequency. Two download links return errors. In <strong>Water consumption by municipality</strong> the volume column switches from m³ to litres in March. Six datasets have near-identical titles.</p>
-						</div>
-						<p class="how">Rules first, model second: the model only explains and prioritises what the checks found.</p>
-					</article>
-					<article class="example">
-						<h3>From documents to data</h3>
-						<p>Much public data still lives in PDF reports and scanned tables. We turn them into structured, validated datasets, with a person reviewing each extraction before it goes live.</p>
-						<div class="demo">
-							<p class="ask">Annual budget execution report, 86 pages, tables as images.</p>
-							<p class="answer">Extracted 23 tables into one CSV per table, with page references. Totals in 21 tables reconcile with the printed sums. Two tables need review, flagged with the rows that do not add up.</p>
-						</div>
-						<p class="how">Every row carries its source page, so anyone can check the number against the original.</p>
-					</article>
-				</div>
-				<div class="rules">
-					<h3>Ground rules we work by</h3>
-					<ul>
-						<li><strong>Your data stays yours.</strong> Open models on your infrastructure, or a provider you choose under your contract. Nothing is used to train anything without agreement.</li>
-						<li><strong>Every answer shows its source.</strong> A dataset, a row, a page. If the assistant cannot point at one, it says it does not know.</li>
-						<li><strong>People approve, software suggests.</strong> Publishing, deleting and correcting stay human decisions with an audit trail.</li>
-						<li><strong>Open source, like the rest.</strong> The extensions are published, so you can run them without us.</li>
-					</ul>
-				</div>
-			</div>
-		</section>
 		<section id="approach">
 			<div class="wrap">
 				<span class="eyebrow">How we work</span>
