@@ -241,19 +241,23 @@
 		})();
 	</script>
 
-	<div class="theme-pick" role="group" aria-label="Colour options"><span>Colours</span><button type="button" data-theme="green" title="Green" aria-label="Green colours" style="--a:#2f7a4b;--b:#8dc63f"></button><button type="button" data-theme="ohrid" title="Ohrid" aria-label="Ohrid colours" style="--a:#1d5c8a;--b:#3fb9e8"></button><button type="button" data-theme="terracotta" title="Terracotta" aria-label="Terracotta colours" style="--a:#b5471b;--b:#f2a93b"></button><button type="button" data-theme="berry" title="Berry" aria-label="Berry colours" style="--a:#6a2c70;--b:#e85d8a"></button><button type="button" data-theme="charcoal" title="Charcoal" aria-label="Charcoal colours" style="--a:#15181a;--b:#8dc63f"></button></div>
+	<button type="button" class="theme-toggle" aria-label="Switch between light and dark colours" title="Light or dark">
+		<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+		<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+	</button>
 	<script>
 	(function(){
-		var html=document.documentElement, pick=document.querySelector('.theme-pick'), fav=document.querySelector('link[rel="icon"]');
+		var html=document.documentElement, btn=document.querySelector('.theme-toggle'), fav=document.querySelector('link[rel="icon"]');
 		function apply(t){
-			if(t==='green') html.removeAttribute('data-theme'); else html.setAttribute('data-theme',t);
-			document.querySelectorAll('img[src^="images/logo-mark"]').forEach(function(i){ i.src='images/logo-mark-'+t+'.svg'; });
-			if(fav) fav.href='favicon-'+t+'.svg';
-			pick.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.theme===t ? 'true' : 'false'); });
+			if(t==='dark') html.setAttribute('data-theme','dark'); else html.removeAttribute('data-theme');
+			document.querySelectorAll('img[src^="images/logo-mark"]').forEach(function(i){ i.src = t==='dark' ? 'images/logo-mark-dark.svg' : 'images/logo-mark.svg'; });
+			if(fav) fav.href = t==='dark' ? 'favicon-dark.svg' : 'favicon.svg';
 			try{ localStorage.setItem('sd-theme',t); }catch(e){}
 		}
-		pick.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) apply(b.dataset.theme); });
-		var saved='green'; try{ saved=localStorage.getItem('sd-theme')||'green'; }catch(e){} var m=location.hash.match(/theme=(\w+)/); if(m) saved=m[1];
+		btn.addEventListener('click',function(){ apply(html.getAttribute('data-theme')==='dark' ? 'light' : 'dark'); });
+		var saved=null; try{ saved=localStorage.getItem('sd-theme'); }catch(e){}
+		if(saved!=='light' && saved!=='dark') saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		var m=location.hash.match(/theme=(light|dark)/); if(m) saved=m[1];
 		apply(saved);
 	})();
 	</script>
