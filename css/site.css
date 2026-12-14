@@ -149,6 +149,21 @@ a.col-logo:hover { border-color: var(--green); }
 .site-footer .brand img { width: 28px; height: 28px; }
 .site-footer a { color: var(--ink-soft); }
 
+/* AI section */
+.ai { border-bottom: 1px solid var(--line); }
+.examples { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin-top: 2rem; }
+.example { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.example h3 { margin: 0; }
+.example > p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+.example .how { font-size: 0.92rem; }
+.demo { background: var(--paper-tint); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.95rem; }
+.demo p { margin: 0; max-width: none; }
+.demo .ask { color: var(--ink); font-weight: 600; padding-left: 0.85rem; border-left: 3px solid var(--lime); }
+.demo .answer { color: var(--ink-soft); }
+.rules { margin-top: 2.5rem; padding: 1.6rem 1.8rem; background: var(--ink); color: #fff; border-radius: var(--radius); }
+.rules h3 { margin: 0 0 0.75rem; color: #fff; }
+.rules ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); color: #d9ded9; }
+.rules li strong { color: var(--lime); }
 /* Team page */
 .team-intro { padding: clamp(3rem, 7vw, 5rem) 0 clamp(3rem, 7vw, 5rem); }
 .people { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 2rem; }
