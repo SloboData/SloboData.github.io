@@ -105,6 +105,7 @@ section.tint { background: var(--paper-tint); border-top: 1px solid var(--line);
 .card p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
 .card ul { margin: 0.25rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.97rem; }
 .card li { margin: 0.2rem 0; }
+.card .more { margin-top: auto; padding-top: 0.5rem; font-weight: 600; }
 
 /* Steps */
 .steps { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 2rem; counter-reset: step; }
