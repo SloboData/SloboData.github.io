@@ -151,6 +151,7 @@ a.col-logo:hover { border-color: var(--green); }
 
 /* AI section */
 .ai { border-bottom: 1px solid var(--line); }
+.fineprint { font-size: 0.92rem; color: var(--ink-soft); margin: -0.25rem 0 0; }
 .examples { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin-top: 2rem; }
 .example { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; gap: 0.75rem; }
 .example h3 { margin: 0; }
