@@ -2,19 +2,17 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>SloboData - CKAN open data portals, extensions and support</title>
+	<title>SloboData - CKAN consultancy: open data portals, extensions and support</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="SloboData builds, customises and maintains open data portals on CKAN: deployment, custom extensions, harvesting, migrations and long-term support.">
 	<link rel="canonical" href="https://slobodata.github.io/">
 	<link rel="icon" type="image/svg+xml" href="favicon.svg">
 	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&display=swap" rel="stylesheet">
+	<link rel="preload" href="fonts/outfit-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<meta name="theme-color" content="#2f7a4b">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="SloboData">
-	<meta property="og:title" content="SloboData - CKAN open data portals, extensions and support">
+	<meta property="og:title" content="SloboData - CKAN consultancy: open data portals, extensions and support">
 	<meta property="og:description" content="SloboData builds, customises and maintains open data portals on CKAN: deployment, custom extensions, harvesting, migrations and long-term support.">
 	<meta property="og:url" content="https://slobodata.github.io/">
 	<meta property="og:image" content="https://slobodata.github.io/images/og-image.png">
@@ -22,7 +20,28 @@
 	<meta property="og:image:height" content="630">
 	<meta property="og:image:alt" content="SloboData logo with the line: Open data portals, built on CKAN">
 	<meta name="twitter:card" content="summary_large_image">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		"name": "SloboData",
+		"alternateName": "SivaksIT",
+		"url": "https://slobodata.github.io/",
+		"logo": "https://slobodata.github.io/images/logo-mark-512.png",
+		"description": "SloboData builds, customises and maintains open data portals on CKAN: deployment, custom extensions, harvesting, migrations and long-term support.",
+		"sameAs": ["https://github.com/SloboData"],
+		"knowsAbout": ["CKAN", "Open data", "Data portals"]
+	}
+	</script>
 	<style>
+		/* Outfit by Rodrigo Fuenzalida, SIL Open Font License 1.1, self-hosted so the page makes no third-party requests. */
+		@font-face {
+			font-family: "Outfit";
+			font-style: normal;
+			font-weight: 800;
+			font-display: swap;
+			src: url("fonts/outfit-800-latin.woff2") format("woff2");
+		}
 		:root {
 			/* Palette taken from the logo: lime mark on charcoal. Lime is used for emphasis only; the deep green carries links and buttons so text stays readable. */
 			--ink: #26292a;
@@ -92,14 +111,21 @@
 		.site-nav a { color: var(--ink); text-decoration: none; font-weight: 550; }
 		.site-nav a:hover { color: var(--green); }
 		.site-nav .btn { padding: 0.5rem 0.95rem; }
-		@media (max-width: 680px) { .site-nav a:not(.btn) { display: none; } }
+		.site-header .cta-small { display: none; order: 2; padding: 0.45rem 0.85rem; font-size: 0.95rem; }
+		@media (max-width: 680px) {
+			.site-header .wrap { flex-wrap: wrap; row-gap: 0; padding-bottom: 0.5rem; }
+			.site-nav { flex-basis: 100%; order: 3; gap: 1.1rem; overflow-x: auto; scrollbar-width: none; font-size: 0.95rem; -webkit-overflow-scrolling: touch; }
+			.site-nav::-webkit-scrollbar { display: none; }
+			.site-nav a { white-space: nowrap; }
+			.site-nav .btn { display: none; }
+			.site-header .cta-small { display: inline-flex; }
+		}
 
 		/* Hero */
 		.hero { padding: clamp(3rem, 8vw, 6rem) 0; }
 		.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
 		.hero-mark { display: flex; justify-content: center; }
 		.hero-mark img { width: min(340px, 70%); }
-		.hero .note { font-size: 0.95rem; color: var(--ink-soft); margin-top: 1.5rem; }
 		@media (max-width: 800px) {
 			.hero .wrap { grid-template-columns: 1fr; }
 			.hero-mark { order: -1; }
@@ -161,6 +187,7 @@
 	<header class="site-header">
 		<div class="wrap">
 			<a class="brand" href="#top"><img src="images/logo-mark.svg" alt="" width="40" height="40"><span class="wordmark">SloboDa<span>ta</span></span></a>
+			<a class="btn primary cta-small" href="#contact">Get in touch</a>
 			<nav class="site-nav" aria-label="Main">
 				<a href="#services">Services</a>
 				<a href="#approach">How we work</a>
@@ -183,7 +210,6 @@
 						<a class="btn primary" href="#contact">Get in touch</a>
 						<a class="btn" href="https://github.com/SloboData" target="_blank" rel="noopener">Our code on GitHub</a>
 					</div>
-					<p class="note">SloboData was formerly known as SivaksIT. Same team, same focus on CKAN.</p>
 				</div>
 				<div class="hero-mark">
 					<img src="images/logo-mark.svg" alt="SloboData logo: an open hexagon holding a Cyrillic De drawn as a pile of files, the top sheet lifted, with a data point in the gap" width="400" height="400">
@@ -273,7 +299,7 @@
 				<div>
 					<span class="eyebrow">About SloboData</span>
 					<h2>A small team that works only on CKAN</h2>
-					<p>SloboData started as SivaksIT and has focused on CKAN since the beginning. The name comes from the Slavic word for freedom, which is also how we think about data and software: open by default.</p>
+					<p>SloboData started as SivaksIT and has focused on CKAN since the beginning. The name comes from <em>sloboda</em>, the Macedonian word for freedom, which is also how we think about data and software: open by default.</p>
 					<p>The extensions we build are published on <a href="https://github.com/SloboData" target="_blank" rel="noopener">GitHub</a>, so you can see our work before you talk to us.</p>
 					<h3>Portals we have worked on</h3>
 					<ul>
@@ -307,7 +333,7 @@
 	<footer class="site-footer">
 		<div class="wrap">
 			<a class="brand" href="#top"><img src="images/logo-mark.svg" alt="" width="28" height="28"><span class="wordmark">SloboDa<span>ta</span></span></a>
-			<span>&copy; 2023&ndash;2026 SloboData. Formerly SivaksIT.</span>
+			<span>&copy; 2023&ndash;2026 SloboData</span>
 			<span><a href="https://github.com/SloboData" target="_blank" rel="noopener">GitHub</a></span>
 		</div>
 	</footer>
