@@ -240,5 +240,22 @@
 			button.href = 'mailto:' + address + '?subject=' + encodeURIComponent('Open data portal');
 		})();
 	</script>
+
+	<div class="theme-pick" role="group" aria-label="Colour options"><span>Colours</span><button type="button" data-theme="green" title="Green" aria-label="Green colours" style="--a:#2f7a4b;--b:#8dc63f"></button><button type="button" data-theme="ohrid" title="Ohrid" aria-label="Ohrid colours" style="--a:#1d5c8a;--b:#3fb9e8"></button><button type="button" data-theme="terracotta" title="Terracotta" aria-label="Terracotta colours" style="--a:#b5471b;--b:#f2a93b"></button><button type="button" data-theme="berry" title="Berry" aria-label="Berry colours" style="--a:#6a2c70;--b:#e85d8a"></button><button type="button" data-theme="charcoal" title="Charcoal" aria-label="Charcoal colours" style="--a:#15181a;--b:#8dc63f"></button></div>
+	<script>
+	(function(){
+		var html=document.documentElement, pick=document.querySelector('.theme-pick'), fav=document.querySelector('link[rel="icon"]');
+		function apply(t){
+			if(t==='green') html.removeAttribute('data-theme'); else html.setAttribute('data-theme',t);
+			document.querySelectorAll('img[src^="images/logo-mark"]').forEach(function(i){ i.src='images/logo-mark-'+t+'.svg'; });
+			if(fav) fav.href='favicon-'+t+'.svg';
+			pick.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.theme===t ? 'true' : 'false'); });
+			try{ localStorage.setItem('sd-theme',t); }catch(e){}
+		}
+		pick.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) apply(b.dataset.theme); });
+		var saved='green'; try{ saved=localStorage.getItem('sd-theme')||'green'; }catch(e){} var m=location.hash.match(/theme=(\w+)/); if(m) saved=m[1];
+		apply(saved);
+	})();
+	</script>
 </body>
 </html>
