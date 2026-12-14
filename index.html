@@ -1,110 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SloboData - Freedom in Open Data</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
-        }
-        header {
-            background-color: #2a9d8f;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-        nav {
-            background-color: #264653;
-            padding: 10px;
-        }
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 20px;
-            font-weight: bold;
-        }
-        nav a:hover {
-            color: #e9c46a;
-        }
-        .content {
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: white;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        footer {
-            text-align: center;
-            padding: 10px;
-            background-color: #264653;
-            color: white;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-        img {
-            max-width: 100%;
-            height: auto;
-            margin: 10px 0;
-        }
-    </style>
+	<meta charset="utf-8">
+	<title>SloboData - CKAN open data portals, extensions and support</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="SloboData builds, customises and maintains open data portals on CKAN: deployment, custom extensions, harvesting, migrations and long-term support.">
+	<link rel="canonical" href="https://sivaksit.github.io/">
+	<link rel="icon" type="image/png" href="images/sivaksit-logo.png">
+	<link rel="apple-touch-icon" href="images/sivaksit-logo.png">
+	<meta name="theme-color" content="#2f7a4b">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="SloboData">
+	<meta property="og:title" content="SloboData - CKAN open data portals, extensions and support">
+	<meta property="og:description" content="SloboData builds, customises and maintains open data portals on CKAN: deployment, custom extensions, harvesting, migrations and long-term support.">
+	<meta property="og:url" content="https://sivaksit.github.io/">
+	<meta property="og:image" content="https://sivaksit.github.io/images/sivaksit-logo.png">
+	<meta name="twitter:card" content="summary">
+	<style>
+		:root {
+			/* Palette taken from the logo: lime mark on charcoal. Lime is used for emphasis only; the deep green carries links and buttons so text stays readable. */
+			--ink: #26292a;
+			--ink-soft: #5b625d;
+			--paper: #ffffff;
+			--paper-tint: #f3f7f1;
+			--line: #dde4da;
+			--lime: #8dc63f;
+			--green: #2f7a4b;
+			--green-dark: #245f3a;
+			--font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+			--font-display: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+			--measure: 62ch;
+			--radius: 10px;
+			/* Layout: one 1100px column, left-aligned text, sections separated by background tint rather than decoration. */
+		}
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+		body {
+			margin: 0;
+			font-family: var(--font-body);
+			font-size: 1.0625rem;
+			line-height: 1.6;
+			color: var(--ink);
+			background: var(--paper);
+			-webkit-font-smoothing: antialiased;
+		}
+		img { max-width: 100%; height: auto; }
+		a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+		a:hover { color: var(--green-dark); }
+		:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+		h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 0.5em; text-wrap: balance; letter-spacing: -0.01em; }
+		h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); font-weight: 800; }
+		h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 750; }
+		h3 { font-size: 1.2rem; font-weight: 700; }
+		p { margin: 0 0 1em; max-width: var(--measure); }
+		.wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+		.eyebrow {
+			display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+			color: var(--green); margin-bottom: 0.75rem;
+		}
+		section { padding: clamp(3rem, 7vw, 5.5rem) 0; scroll-margin-top: 4.5rem; }
+		section.tint { background: var(--paper-tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+		.lead { font-size: 1.2rem; color: var(--ink-soft); }
+
+		/* Buttons */
+		.btn {
+			display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; border-radius: 8px;
+			font-weight: 650; text-decoration: none; border: 2px solid var(--green); color: var(--green); background: transparent;
+		}
+		.btn:hover { background: var(--paper-tint); color: var(--green-dark); border-color: var(--green-dark); }
+		.btn.primary { background: var(--green); color: #fff; }
+		.btn.primary:hover { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+		.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+		/* Header */
+		.site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+		.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+		.brand { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+		.brand img { width: 36px; height: 36px; }
+		.site-nav { display: flex; align-items: center; gap: 1.5rem; }
+		.site-nav a { color: var(--ink); text-decoration: none; font-weight: 550; }
+		.site-nav a:hover { color: var(--green); }
+		.site-nav .btn { padding: 0.5rem 0.95rem; }
+		@media (max-width: 680px) { .site-nav a:not(.btn) { display: none; } }
+
+		/* Hero */
+		.hero { padding: clamp(3rem, 8vw, 6rem) 0; }
+		.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+		.hero-mark { display: flex; justify-content: center; }
+		.hero-mark img { width: min(320px, 70%); filter: drop-shadow(0 12px 28px rgba(38,41,42,0.12)); }
+		.hero .note { font-size: 0.95rem; color: var(--ink-soft); margin-top: 1.5rem; }
+		@media (max-width: 800px) {
+			.hero .wrap { grid-template-columns: 1fr; }
+			.hero-mark { order: -1; }
+			.hero-mark img { width: 140px; }
+		}
+
+		/* Service cards */
+		.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); margin-top: 2rem; }
+		.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; }
+		.card .icon { width: 44px; height: 44px; border-radius: 10px; background: var(--paper-tint); color: var(--green); display: grid; place-items: center; border: 1px solid var(--line); }
+		.card .icon svg { width: 24px; height: 24px; }
+		.card h3 { margin: 0.4rem 0 0; }
+		.card p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+		.card ul { margin: 0.25rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.97rem; }
+		.card li { margin: 0.2rem 0; }
+
+		/* Steps */
+		.steps { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 2rem; counter-reset: step; }
+		.step { padding-top: 1rem; border-top: 3px solid var(--lime); }
+		.step::before { counter-increment: step; content: "0" counter(step); font-family: var(--font-display); font-weight: 800; font-size: 0.9rem; color: var(--green); letter-spacing: 0.08em; }
+		.step h3 { margin: 0.4rem 0 0.4rem; }
+		.step p { color: var(--ink-soft); font-size: 1rem; margin: 0; }
+
+		/* Two columns */
+		.cols { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+		.cols ul { padding-left: 1.2rem; margin: 0; }
+		.cols li { margin: 0.4rem 0; }
+		.cols li strong { color: var(--ink); }
+
+		/* Partners */
+		.partners { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.5rem; }
+		.partner {
+			display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1.3rem 0.9rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius);
+			background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600;
+		}
+		.partner:hover { border-color: var(--green); color: var(--green-dark); }
+		.partner img { width: 56px; height: 56px; object-fit: contain; }
+
+		/* Contact */
+		.contact { background: var(--ink); color: #fff; }
+		.contact h2, .contact p { color: #fff; }
+		.contact .lead { color: #c9d1cb; }
+		.contact .btn { border-color: var(--lime); color: var(--lime); }
+		.contact .btn:hover { background: rgba(141,198,63,0.12); color: #fff; }
+		.contact .btn.primary { background: var(--lime); color: var(--ink); }
+		.contact .btn.primary:hover { background: #9ed653; color: var(--ink); }
+		.contact .email { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: #fff; word-break: break-all; }
+
+		/* Footer */
+		.site-footer { padding: 1.5rem 0; font-size: 0.9rem; color: var(--ink-soft); }
+		.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; align-items: center; }
+		.site-footer a { color: var(--ink-soft); }
+	</style>
 </head>
 <body>
-    <header>
-        <h1>SloboData</h1>
-        <p>Slobodata - Freedom in Open Data</p>
-    </header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#projects">Projects</a>
-        <a href="#team">Team</a>
-    </nav>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="brand" href="#top"><img src="images/sivaksit-logo.png" alt="" width="36" height="36">SloboData</a>
+			<nav class="site-nav" aria-label="Main">
+				<a href="#services">Services</a>
+				<a href="#approach">How we work</a>
+				<a href="#about">About</a>
+				<a href="https://github.com/SivaksIT" target="_blank" rel="noopener">GitHub</a>
+				<a class="btn primary" href="#contact">Get in touch</a>
+			</nav>
+		</div>
+	</header>
 
-    <div class="content" id="home">
-        <h2>Welcome to SloboData</h2>
-        <p>We are experts in Open Data portals, specializing in CKAN and its extensions. Our mission is to empower communities and organizations by making data free and accessible—because Slobodata means Freedom.</p>
-        <img src="https://via.placeholder.com/600x300?text=Open+Data+Visualization" alt="Open Data Visualization">
-    </div>
+	<main id="top">
 
-    <div class="content" id="projects" style="display: none;">
-        <h2>Our Projects</h2>
-        <p>Explore some of the Open Data portals we’ve built using CKAN:</p>
-        <ul>
-            <li>Project 1: data.dathere.com</li>
-            <li>Project 2: Texas Water Data Hub</li>
-        </ul>
-        <img src="https://via.placeholder.com/600x300?text=CKAN+Portal+Example" alt="CKAN Project">
-    </div>
+		<section class="hero">
+			<div class="wrap">
+				<div>
+					<span class="eyebrow">CKAN consultancy</span>
+					<h1>Open data portals, built on CKAN.</h1>
+					<p class="lead">We design, build and run open data portals for governments, cities and organisations that want to publish data people can actually use.</p>
+					<div class="actions">
+						<a class="btn primary" href="#contact">Get in touch</a>
+						<a class="btn" href="https://github.com/SivaksIT" target="_blank" rel="noopener">Our code on GitHub</a>
+					</div>
+					<p class="note">SloboData was formerly known as SivaksIT. Same team, same focus on CKAN.</p>
+				</div>
+				<div class="hero-mark">
+					<img src="images/sivaksit-logo.png" alt="SloboData logo" width="400" height="400">
+				</div>
+			</div>
+		</section>
 
-    <div class="content" id="team" style="display: none;">
-        <h2>Our Team</h2>
-        <p>We’re a passionate group of data enthusiasts dedicated to openness and innovation. Meet the people behind SloboData!</p>
-        <img src="https://via.placeholder.com/600x300?text=Team+Working+on+Data" alt="Team Image">
-    </div>
+		<section id="services" class="tint">
+			<div class="wrap">
+				<span class="eyebrow">Services</span>
+				<h2>Everything your data portal needs, from the first deployment to day-to-day operations</h2>
+				<p class="lead">CKAN is the open source platform behind hundreds of data portals worldwide. We know it inside out, and everything we build on it stays open source.</p>
+				<div class="grid">
+					<article class="card">
+						<div class="icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="0.6" fill="currentColor"/><circle cx="7" cy="17" r="0.6" fill="currentColor"/></svg>
+						</div>
+						<h3>Portals, deployed and hardened</h3>
+						<p>We set up CKAN with PostgreSQL, Solr, Redis and the DataStore using Docker, on your servers or in the cloud of your choice.</p>
+						<ul>
+							<li>Documented, reproducible installation</li>
+							<li>Backups, monitoring and security patches</li>
+							<li>No one-off install that nobody dares to touch</li>
+						</ul>
+					</article>
+					<article class="card">
+						<div class="icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v3a2 2 0 1 0 0 4h0v3h-3a2 2 0 1 1-4 0H4V9a2 2 0 1 0 0-4V3h6z"/><path d="M14 13h3a2 2 0 1 1 4 0h0v4a2 2 0 1 1 0 4v0h-7v-4"/></svg>
+						</div>
+						<h3>Custom extensions and themes</h3>
+						<p>A dataset schema that matches your metadata standard, a map view, a branded theme or a workflow CKAN does not have out of the box.</p>
+						<ul>
+							<li>Written the way the core project writes them</li>
+							<li>Tested, documented, published as open source</li>
+							<li>You are never locked in to us</li>
+						</ul>
+					</article>
+					<article class="card">
+						<div class="icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 2v4h-4"/><path d="M6 22v-4h4"/></svg>
+						</div>
+						<h3>Harvesting, migrations and upgrades</h3>
+						<p>We pull data in from existing catalogues, geoportals, APIs and spreadsheets, and move portals from older CKAN releases to the current one.</p>
+						<ul>
+							<li>Harvesters for the systems you already run</li>
+							<li>Version upgrades without losing data or users</li>
+							<li>Publishers keep working while the plumbing changes</li>
+						</ul>
+					</article>
+				</div>
+			</div>
+		</section>
 
-    <footer>
-        <p>&copy; 2025 SloboData. All rights reserved.</p>
-    </footer>
+		<section id="approach">
+			<div class="wrap">
+				<span class="eyebrow">How we work</span>
+				<h2>Three steps from idea to a portal your team can run</h2>
+				<div class="steps">
+					<div class="step">
+						<h3>Tell us what you have</h3>
+						<p>What you want to publish, where that data lives today and who will maintain the portal. One call is usually enough.</p>
+					</div>
+					<div class="step">
+						<h3>Plan and estimate</h3>
+						<p>You get a written plan, an estimate, and an honest view of what CKAN can and cannot do for you.</p>
+					</div>
+					<div class="step">
+						<h3>Build, hand over, support</h3>
+						<p>We build it, document it and train your team on it. If you want, we stay on for support and upgrades.</p>
+					</div>
+				</div>
+			</div>
+		</section>
 
-    <script>
-        // Simple navigation toggle
-        document.querySelectorAll('nav a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.querySelectorAll('.content').forEach(section => {
-                    section.style.display = 'none';
-                });
-                const sectionId = e.target.getAttribute('href').substring(1);
-                document.getElementById(sectionId).style.display = 'block';
-            });
-        });
-    </script>
+		<section id="about" class="tint">
+			<div class="wrap cols">
+				<div>
+					<span class="eyebrow">Why CKAN</span>
+					<h2>The standard platform for open data</h2>
+					<ul>
+						<li><strong>Open source.</strong> No licence fees, and your portal is yours to host, change and move.</li>
+						<li><strong>Proven.</strong> National, regional and city governments around the world run on it.</li>
+						<li><strong>Open APIs.</strong> Every dataset is reachable through a documented API, so other systems can build on your data.</li>
+						<li><strong>Extensible.</strong> Hundreds of extensions exist, and when one is missing it can be written.</li>
+					</ul>
+				</div>
+				<div>
+					<span class="eyebrow">About SloboData</span>
+					<h2>A small team that works only on CKAN</h2>
+					<p>SloboData started as SivaksIT and has focused on CKAN since the beginning. The name comes from the Slavic word for freedom, which is also how we think about data and software: open by default.</p>
+					<p>The extensions we build are published on <a href="https://github.com/SivaksIT" target="_blank" rel="noopener">GitHub</a>, so you can see our work before you talk to us.</p>
+					<h3>Portals we have worked on</h3>
+					<ul>
+						<li><a href="https://data.dathere.com" target="_blank" rel="noopener">data.dathere.com</a>, the datHere open data portal</li>
+						<li>Texas Water Data Hub</li>
+					</ul>
+					<h3>We work with</h3>
+					<div class="partners">
+						<a class="partner" href="https://www.nexrow.com" target="_blank" rel="noopener"><img src="images/nexrow-logo.png" alt="" width="56" height="56">NexRow</a>
+						<a class="partner" href="https://www.dathere.com" target="_blank" rel="noopener"><img src="images/dathere_logo_wb.png" alt="" width="56" height="56">datHere</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="contact" class="contact">
+			<div class="wrap">
+				<span class="eyebrow">Contact</span>
+				<h2>Planning an open data portal?</h2>
+				<p class="lead">Tell us what you want to publish and where that data lives today. We will come back with a plan and an estimate. Already running CKAN? We also take over existing portals for support and upgrades.</p>
+				<p><a class="email" id="email-link" href="#contact">sivaks.it [at] gmail [dot] com</a></p>
+				<div class="actions">
+					<a class="btn primary" id="email-button" href="#contact">Send us an email</a>
+					<a class="btn" href="https://github.com/SivaksIT" target="_blank" rel="noopener">Find us on GitHub</a>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<span>&copy; 2023&ndash;2026 SloboData. Formerly SivaksIT.</span>
+			<span><a href="https://github.com/SivaksIT" target="_blank" rel="noopener">GitHub</a></span>
+		</div>
+	</footer>
+
+	<script>
+		// Assemble the address in the browser so it is readable on the page but not trivially scraped from the source.
+		(function () {
+			var user = ['sivaks', 'it'].join('.');
+			var host = ['gmail', 'com'].join('.');
+			var address = user + '@' + host;
+			var link = document.getElementById('email-link');
+			var button = document.getElementById('email-button');
+			link.textContent = address;
+			link.href = 'mailto:' + address;
+			button.href = 'mailto:' + address + '?subject=' + encodeURIComponent('Open data portal');
+		})();
+	</script>
 </body>
 </html>
