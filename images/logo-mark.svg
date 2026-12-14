@@ -7,4 +7,5 @@
     <rect x="22" y="66" width="8.5" height="12" rx="2.5" fill="#26292a"/>
     <rect x="69.5" y="66" width="8.5" height="12" rx="2.5" fill="#26292a"/>
   </g>
+  <circle cx="83" cy="50" r="6.5" fill="#2f7a4b"/>
 </svg>
