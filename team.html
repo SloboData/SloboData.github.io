@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Team - SloboData</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="The people behind SloboData: two CKAN engineers from Bitola, North Macedonia, building open data portals since 2012.">
+	<link rel="canonical" href="https://slobodata.github.io/team.html">
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+	<link rel="preload" href="fonts/outfit-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<meta name="theme-color" content="#2f7a4b">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="SloboData">
+	<meta property="og:title" content="The SloboData team">
+	<meta property="og:description" content="SloboData builds, customises and maintains open data portals on CKAN: deployment, custom extensions, harvesting, migrations and long-term support.">
+	<meta property="og:url" content="https://slobodata.github.io/team.html">
+	<meta property="og:image" content="https://slobodata.github.io/images/og-image.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="SloboData logo with the line: Open data portals, built on CKAN">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="brand" href="index.html"><img src="images/logo-mark.svg" alt="" width="40" height="40"><span class="wordmark">SloboDa<span>ta</span></span></a>
+			<a class="btn primary cta-small" href="#contact">Get in touch</a>
+			<nav class="site-nav" aria-label="Main">
+				<a href="index.html#services">Services</a>
+				<a href="index.html#approach">How we work</a>
+				<a href="index.html#about">About</a>
+				<a href="team.html" aria-current="page">Team</a>
+				<a href="https://github.com/SloboData" target="_blank" rel="noopener">GitHub</a>
+				<a class="btn primary" href="#contact">Get in touch</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="top">
+		<section class="team-intro">
+			<div class="wrap">
+				<span class="eyebrow">Team</span>
+				<h1>Two engineers, one platform</h1>
+				<p class="lead">SloboData is run by two developers from Bitola, North Macedonia, who have worked on CKAN for more than a decade, on client portals and in the core project itself.</p>
+				<div class="people">
+					<article class="person">
+						<div class="monogram" aria-hidden="true">KS</div>
+						<h2>Konstantin Sivakov</h2>
+						<p class="role">Founder, CKAN core contributor</p>
+						<p class="meta">Bitola, North Macedonia</p>
+						<p>Konstantin started SivaksIT in 2012 and has built, migrated and maintained CKAN portals ever since. He is a long-standing contributor to the core project, with dozens of merged pull requests in CKAN itself and in its official extensions.</p>
+						<ul>
+							<li>Deployment, Docker and day-to-day operations</li>
+							<li>Custom extensions, schemas and harvesters</li>
+							<li>Upgrades between CKAN releases</li>
+						</ul>
+						<div class="links">
+							<a href="https://github.com/tino097" target="_blank" rel="noopener">GitHub</a>
+							<a href="https://www.linkedin.com/in/konstantinsivakov/" target="_blank" rel="noopener">LinkedIn</a>
+						</div>
+					</article>
+					<article class="person">
+						<div class="monogram" aria-hidden="true">ZP</div>
+						<h2>Zoran Pandovski</h2>
+						<p class="role">Engineer</p>
+						<p class="meta">Bitola, North Macedonia</p>
+						<p>Zoran works on the extensions, themes and integrations that turn a stock CKAN install into a portal people want to use. He has contributed to CKAN core and to the spatial and hierarchy extensions that many portals rely on.</p>
+						<ul>
+							<li>Extensions, themes and front-end work</li>
+							<li>Geospatial data and map views</li>
+							<li>Integrations with external systems and APIs</li>
+						</ul>
+						<div class="links">
+							<a href="https://github.com/ZoranPandovski" target="_blank" rel="noopener">GitHub</a>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+		<section id="contact" class="contact">
+			<div class="wrap">
+				<span class="eyebrow">Contact</span>
+				<h2>Want to work with us?</h2>
+				<p class="lead">Tell us what you want to publish and where that data lives today. One call is usually enough to give you a plan and an estimate.</p>
+				<p><a class="email" id="email-link" href="#contact">sivaks.it [at] gmail [dot] com</a></p>
+				<div class="actions">
+					<a class="btn primary" id="email-button" href="#contact">Send us an email</a>
+					<a class="btn" href="index.html">Back to the main page</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="wrap">
+			<a class="brand" href="index.html"><img src="images/logo-mark.svg" alt="" width="28" height="28"><span class="wordmark">SloboDa<span>ta</span></span></a>
+			<span>&copy; 2023&ndash;2026 SloboData</span>
+			<span><a href="https://github.com/SloboData" target="_blank" rel="noopener">GitHub</a></span>
+		</div>
+	</footer>
+	<script>
+		// Assemble the address in the browser so it is readable on the page but not trivially scraped from the source.
+		(function () {
+			var user = ['sivaks', 'it'].join('.');
+			var host = ['gmail', 'com'].join('.');
+			var address = user + '@' + host;
+			var link = document.getElementById('email-link');
+			var button = document.getElementById('email-button');
+			link.textContent = address;
+			link.href = 'mailto:' + address;
+			button.href = 'mailto:' + address + '?subject=' + encodeURIComponent('Open data portal');
+		})();
+	</script>
+</body>
+</html>
